@@ -1,0 +1,88 @@
+# ==========================================
+# MKDOCS MAIN CONFIGURATION
+# ==========================================
+
+site_name: ScholarLens AI Daily
+site_description: Automated daily briefings for Scientific Machine Learning and Numerical PDEs
+site_author: Your Name
+
+# ==========================================
+# THEME AND UI CONFIGURATION
+# ==========================================
+theme:
+  name: material
+  icon:
+    logo: material/chart-bell-curve-cumulative
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  
+  # Color palette with automatic light/dark mode toggle
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+# ==========================================
+# NAVIGATION STRUCTURE
+# ==========================================
+# nav:
+#   - Home: index.md
+#   - Daily Briefings: daily/
+
+# ==========================================
+# MARKDOWN EXTENSIONS (CRITICAL FOR MATH & UI)
+# ==========================================
+markdown_extensions:
+  - meta
+  - toc:
+      permalink: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.mark
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Math rendering extension
+  - pymdownx.arithmatex:
+      generic: true
+  - abbr
+  - pymdownx.mark
+  - pymdownx.magiclink
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+
+# ==========================================
+# EXTRA JAVASCRIPT & CSS (MATHJAX INTEGRATION)
+# ==========================================
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# ==========================================
+# PLUGINS (SEARCH AND TAGS)
+# ==========================================
+plugins:
+  - search
+  - tags:
+      tags_file: tags.md
+  - blog:
+      blog_dir: daily
+      archive: true

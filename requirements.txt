@@ -1,0 +1,6 @@
+feedparser
+requests
+openai
+flask
+pymupdf
+markitdown
